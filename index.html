@@ -41,12 +41,9 @@
       </button>
 
       <ul class="nav-menu" id="nav-menu">
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#clube">Clube</a></li>
-        <li><a href="#equipe">Equipe</a></li>
-        <li><a href="#galeria">Galeria</a></li>
-        <li><a href="#faq">Dúvidas</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#servicos">Serviços &amp; Clube</a></li>
+        <li><a href="#equipe">Equipe &amp; Galeria</a></li>
+        <li><a href="#contato">Dúvidas &amp; Local</a></li>
         <li class="nav-cta-item">
           <a class="btn btn-nav" href="#agendar" id="navBookingBtn">
             Agendar horário
@@ -98,163 +95,97 @@
       <div class="container">
         <div class="section-header-row">
           <div class="section-heading">
-            <p class="section-kicker">Cardápio de serviços</p>
-            <h2>Escolha o que você precisa e já monte seu horário</h2>
-            <p class="section-subtitle">Clique nos serviços desejados para somar automaticamente valor e tempo estimado no pré-agendamento.</p>
+            <p class="section-kicker">Cardápio &amp; Assinatura</p>
+            <h2>Serviços avulsos ou planos do Clube</h2>
+            <p class="section-subtitle">Marque o que deseja — valor e duração entram automaticamente no pré-agendamento.</p>
           </div>
-          <div class="filter-bar" role="group" aria-label="Filtrar serviços por categoria">
+          <div class="section-tabs" role="tablist" aria-label="Alternar entre serviços avulsos e clube mensal">
+            <button type="button" role="tab" class="section-tab is-active" id="tabMenuServices" aria-selected="true" aria-controls="panelMenuServices" data-tab-group="menu" data-tab-target="panelMenuServices">
+              Serviços avulsos <span>8</span>
+            </button>
+            <button type="button" role="tab" class="section-tab" id="tabMenuClub" aria-selected="false" aria-controls="panelMenuClub" data-tab-group="menu" data-tab-target="panelMenuClub">
+              Clube mensal <span>3</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="panelMenuServices" role="tabpanel" aria-labelledby="tabMenuServices">
+          <div class="filter-bar filter-bar--inline" role="group" aria-label="Filtrar serviços por categoria">
             <button type="button" class="filter-chip is-active" data-service-filter="todos">Todos <span>8</span></button>
             <button type="button" class="filter-chip" data-service-filter="cortes">Cortes <span>3</span></button>
             <button type="button" class="filter-chip" data-service-filter="barba">Barba <span>2</span></button>
             <button type="button" class="filter-chip" data-service-filter="combos">Combos <span>1</span></button>
             <button type="button" class="filter-chip" data-service-filter="tratamentos">Tratamentos <span>2</span></button>
           </div>
-        </div>
 
-        <div class="services-grid" id="servicesGrid"></div>
+          <div class="services-grid" id="servicesGrid"></div>
 
-        <div class="selection-tray" id="selectionTray" hidden>
-          <div class="selection-tray-info">
-            <strong id="trayTitle">1 serviço selecionado</strong>
-            <span id="trayMeta">Total estimado: R$ 45 · 40 min</span>
+          <div class="selection-tray" id="selectionTray" hidden>
+            <div class="selection-tray-info">
+              <strong id="trayTitle">1 serviço selecionado</strong>
+              <span id="trayMeta">Total estimado: R$ 45 · 40 min</span>
+            </div>
+            <div class="selection-tray-actions">
+              <button type="button" class="btn btn-ghost" id="trayClearBtn">Limpar</button>
+              <a class="btn btn-primary btn-compact" href="#agendar">Escolher dia e horário →</a>
+            </div>
           </div>
-          <div class="selection-tray-actions">
-            <button type="button" class="btn btn-ghost" id="trayClearBtn">Limpar</button>
-            <a class="btn btn-primary btn-compact" href="#agendar">Escolher dia e horário →</a>
+        </div>
+
+        <div id="panelMenuClub" role="tabpanel" aria-labelledby="tabMenuClub" hidden>
+          <div class="plans-grid" id="clube">
+            <article class="plan-card">
+              <div class="plan-top">
+                <span class="plan-tag">Recorrente</span>
+                <h3>Clube Barba</h3>
+                <p class="plan-price"><strong>R$ 89</strong><span>/mês</span></p>
+                <p class="plan-desc">Barba alinhada toda semana com toalha quente e finalização profissional.</p>
+              </div>
+              <ul class="plan-features">
+                <li>Barba completa ilimitada (seg a sex)</li>
+                <li>Toalha quente e óleo hidratante inclusos</li>
+                <li>10% off em produtos e tratamentos</li>
+              </ul>
+              <button type="button" class="btn btn-outline plan-select-btn" data-plan="Clube Barba (R$ 89/mês)">
+                Quero conhecer este plano
+              </button>
+            </article>
+
+            <article class="plan-card plan-card--featured">
+              <div class="plan-top">
+                <span class="plan-tag plan-tag--gold">Mais vantajoso</span>
+                <h3>Clube Prime Completo</h3>
+                <p class="plan-price"><strong>R$ 169</strong><span>/mês</span></p>
+                <p class="plan-desc">Corte e barba ilimitados para manter o padrão impecável o mês inteiro.</p>
+              </div>
+              <ul class="plan-features">
+                <li>Corte masculino + barba ilimitados (seg a sáb)</li>
+                <li>Acabamento e sobrancelha inclusos</li>
+                <li>Prioridade de encaixe na agenda</li>
+                <li>15% off em tratamentos e pomadas</li>
+              </ul>
+              <button type="button" class="btn btn-primary plan-select-btn" data-plan="Clube Prime Completo (R$ 169/mês)">
+                Quero conhecer este plano
+              </button>
+            </article>
+
+            <article class="plan-card">
+              <div class="plan-top">
+                <span class="plan-tag">Essencial</span>
+                <h3>Clube Corte</h3>
+                <p class="plan-price"><strong>R$ 109</strong><span>/mês</span></p>
+                <p class="plan-desc">Ideal para manter o degradê ou corte social sempre limpo e alinhado.</p>
+              </div>
+              <ul class="plan-features">
+                <li>Corte masculino ilimitado (seg a sex)</li>
+                <li>Acabamento / pezinho liberado entre cortes</li>
+                <li>10% off em barba avulsa e produtos</li>
+              </ul>
+              <button type="button" class="btn btn-outline plan-select-btn" data-plan="Clube Corte (R$ 109/mês)">
+                Quero conhecer este plano
+              </button>
+            </article>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section club-section" id="clube">
-      <div class="container">
-        <div class="section-heading section-heading--center">
-          <p class="section-kicker">Clube Barber Prime</p>
-          <h2>Visual sempre em dia com planos mensais</h2>
-          <p class="section-subtitle">Para quem corta o cabelo ou alinha a barba toda semana sem pagar avulso a cada visita. Sem fidelidade e cancelamento simples.</p>
-        </div>
-
-        <div class="plans-grid">
-          <article class="plan-card">
-            <div class="plan-top">
-              <span class="plan-tag">Recorrente</span>
-              <h3>Clube Barba</h3>
-              <p class="plan-price"><strong>R$ 89</strong><span>/mês</span></p>
-              <p class="plan-desc">Barba alinhada toda semana com toalha quente e finalização profissional.</p>
-            </div>
-            <ul class="plan-features">
-              <li>Barba completa ilimitada (seg a sex)</li>
-              <li>Toalha quente e óleo hidratante inclusos</li>
-              <li>10% off em produtos e tratamentos</li>
-            </ul>
-            <button type="button" class="btn btn-outline plan-select-btn" data-plan="Clube Barba (R$ 89/mês)">
-              Quero conhecer este plano
-            </button>
-          </article>
-
-          <article class="plan-card plan-card--featured">
-            <div class="plan-top">
-              <span class="plan-tag plan-tag--gold">Mais vantajoso</span>
-              <h3>Clube Prime Completo</h3>
-              <p class="plan-price"><strong>R$ 169</strong><span>/mês</span></p>
-              <p class="plan-desc">Corte e barba ilimitados para manter o padrão impecável o mês inteiro.</p>
-            </div>
-            <ul class="plan-features">
-              <li>Corte masculino + barba ilimitados (seg a sáb)</li>
-              <li>Acabamento e sobrancelha inclusos</li>
-              <li>Prioridade de encaixe na agenda</li>
-              <li>15% off em tratamentos e pomadas</li>
-            </ul>
-            <button type="button" class="btn btn-primary plan-select-btn" data-plan="Clube Prime Completo (R$ 169/mês)">
-              Quero conhecer este plano
-            </button>
-          </article>
-
-          <article class="plan-card">
-            <div class="plan-top">
-              <span class="plan-tag">Essencial</span>
-              <h3>Clube Corte</h3>
-              <p class="plan-price"><strong>R$ 109</strong><span>/mês</span></p>
-              <p class="plan-desc">Ideal para manter o degradê ou corte social sempre limpo e alinhado.</p>
-            </div>
-            <ul class="plan-features">
-              <li>Corte masculino ilimitado (seg a sex)</li>
-              <li>Acabamento / pezinho liberado entre cortes</li>
-              <li>10% off em barba avulsa e produtos</li>
-            </ul>
-            <button type="button" class="btn btn-outline plan-select-btn" data-plan="Clube Corte (R$ 109/mês)">
-              Quero conhecer este plano
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section team-section" id="equipe">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-kicker">Nossa equipe</p>
-          <h2>Barbeiros especialistas no seu estilo</h2>
-          <p class="section-subtitle">Escolha quem melhor combina com o seu corte ou deixe sem preferência para pegar o próximo horário livre.</p>
-        </div>
-
-        <div class="team-grid">
-          <article class="barber-card">
-            <div class="barber-header">
-              <div class="barber-avatar" aria-hidden="true">LF</div>
-              <div>
-                <h3>Lucas Ferreira</h3>
-                <p class="barber-role">Fundador · 8 anos de experiência</p>
-              </div>
-            </div>
-            <p class="barber-bio">Referência em degradê navalhado, visagismo e cortes modernos de alta precisão com acabamento limpo.</p>
-            <div class="barber-tags">
-              <span>Degradê navalhado</span>
-              <span>Visagismo</span>
-              <span>Combo Prime</span>
-            </div>
-            <button type="button" class="btn btn-small barber-select-btn" data-barber="Lucas Ferreira">
-              Agendar com Lucas
-            </button>
-          </article>
-
-          <article class="barber-card">
-            <div class="barber-header">
-              <div class="barber-avatar" aria-hidden="true">MR</div>
-              <div>
-                <h3>Matheus Rocha</h3>
-                <p class="barber-role">Especialista em Barba · 6 anos</p>
-              </div>
-            </div>
-            <p class="barber-bio">Focado em barboterapia com toalha quente, alinhamento geométrico na navalha e cortes clássicos executivos.</p>
-            <div class="barber-tags">
-              <span>Barboterapia</span>
-              <span>Corte social</span>
-              <span>Navalha</span>
-            </div>
-            <button type="button" class="btn btn-small barber-select-btn" data-barber="Matheus Rocha">
-              Agendar com Matheus
-            </button>
-          </article>
-
-          <article class="barber-card">
-            <div class="barber-header">
-              <div class="barber-avatar" aria-hidden="true">DS</div>
-              <div>
-                <h3>Diego Santoro</h3>
-                <p class="barber-role">Tesoura &amp; Tratamentos · 5 anos</p>
-              </div>
-            </div>
-            <p class="barber-bio">Especialista em cortes na tesoura, texturização para fios médios/longos, selagem e hidratação capilar.</p>
-            <div class="barber-tags">
-              <span>Tesoura</span>
-              <span>Texturização</span>
-              <span>Selagem</span>
-            </div>
-            <button type="button" class="btn btn-small barber-select-btn" data-barber="Diego Santoro">
-              Agendar com Diego
-            </button>
-          </article>
         </div>
       </div>
     </section>
@@ -264,7 +195,7 @@
         <div class="section-heading">
           <p class="section-kicker">Pré-agendamento rápido</p>
           <h2>Monte seu horário em 30 segundos</h2>
-          <p class="section-subtitle">Selecione serviços, profissional, dia e horário. O sistema calcula tempo e valor e monta o pedido pronto para confirmação.</p>
+          <p class="section-subtitle">Escolha serviços, profissional, dia e horário — o resumo sai pronto na hora.</p>
         </div>
 
         <div class="booking-layout">
@@ -274,7 +205,7 @@
                 <span class="step-badge">1</span>
                 <div>
                   <h3>Serviços desejados</h3>
-                  <p>Marque um ou mais itens — sincronizado com o cardápio acima.</p>
+                  <p>Sincronizado com o cardápio acima.</p>
                 </div>
               </div>
               <div class="booking-service-chips" id="bookingServiceChips"></div>
@@ -285,13 +216,13 @@
               <div class="booking-step-head">
                 <span class="step-badge">2</span>
                 <div>
-                  <h3>Barbeiro e plano (opcional)</h3>
-                  <p>Prefere um profissional específico ou quer tirar dúvida sobre o Clube?</p>
+                  <h3>Profissional, dia e horário</h3>
+                  <p>Segunda a sábado, das 9h às 20h.</p>
                 </div>
               </div>
               <div class="booking-row">
                 <label class="form-field">
-                  <span>Profissional</span>
+                  <span>Barbeiro</span>
                   <select id="barberSelect" name="barber">
                     <option value="Sem preferência (horário mais rápido)">Sem preferência (horário mais rápido)</option>
                     <option value="Lucas Ferreira">Lucas Ferreira — Degradê &amp; Visagismo</option>
@@ -300,7 +231,7 @@
                   </select>
                 </label>
                 <label class="form-field">
-                  <span>Interesse no Clube Mensal</span>
+                  <span>Clube Mensal (opcional)</span>
                   <select id="planSelect" name="plan">
                     <option value="">Atendimento avulso (sem plano)</option>
                     <option value="Clube Barba (R$ 89/mês)">Clube Barba (R$ 89/mês)</option>
@@ -309,16 +240,6 @@
                   </select>
                 </label>
               </div>
-            </div>
-
-            <div class="booking-step">
-              <div class="booking-step-head">
-                <span class="step-badge">3</span>
-                <div>
-                  <h3>Dia e horário preferido</h3>
-                  <p>Atendimento de segunda a sábado, das 9h às 20h.</p>
-                </div>
-              </div>
               <div class="date-chips" id="dateChips" role="group" aria-label="Escolher dia"></div>
               <div class="time-chips" id="timeChips" role="group" aria-label="Escolher horário"></div>
               <p class="field-error" id="slotError" hidden>Escolha um dia e um horário preferido.</p>
@@ -326,7 +247,7 @@
 
             <div class="booking-step">
               <div class="booking-step-head">
-                <span class="step-badge">4</span>
+                <span class="step-badge">3</span>
                 <div>
                   <h3>Seus dados para confirmação</h3>
                   <p>Usados apenas para confirmar o horário solicitado.</p>
@@ -416,178 +337,176 @@
       </div>
     </section>
 
-    <section class="section gallery-section" id="galeria">
+    <section class="section team-section" id="equipe">
       <div class="container">
         <div class="section-header-row">
           <div class="section-heading">
-            <p class="section-kicker">Galeria</p>
-            <h2>Referências de corte, barba e ambiente</h2>
-            <p class="section-subtitle">Clique em qualquer foto para ampliar e navegar pelos detalhes.</p>
+            <p class="section-kicker">Barbeiros &amp; Referências</p>
+            <h2>Quem cuida do seu visual</h2>
+            <p class="section-subtitle">Conheça a equipe, veja avaliações reais ou explore a galeria de cortes.</p>
           </div>
-          <div class="filter-bar" role="group" aria-label="Filtrar galeria">
+          <div class="section-tabs" role="tablist" aria-label="Alternar entre barbeiros e galeria">
+            <button type="button" role="tab" class="section-tab is-active" id="tabShowcaseTeam" aria-selected="true" aria-controls="panelShowcaseTeam" data-tab-group="showcase" data-tab-target="panelShowcaseTeam">
+              Barbeiros <span>3</span>
+            </button>
+            <button type="button" role="tab" class="section-tab" id="tabShowcaseGallery" aria-selected="false" aria-controls="panelShowcaseGallery" data-tab-group="showcase" data-tab-target="panelShowcaseGallery">
+              Galeria <span>6</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="panelShowcaseTeam" role="tabpanel" aria-labelledby="tabShowcaseTeam">
+          <div class="team-grid">
+            <article class="barber-card">
+              <div class="barber-header">
+                <div class="barber-avatar" aria-hidden="true">LF</div>
+                <div>
+                  <h3>Lucas Ferreira</h3>
+                  <p class="barber-role">Fundador · 8 anos de experiência</p>
+                </div>
+              </div>
+              <p class="barber-bio">Referência em degradê navalhado, visagismo e cortes modernos de alta precisão com acabamento limpo.</p>
+              <div class="barber-tags">
+                <span>Degradê navalhado</span>
+                <span>Visagismo</span>
+                <span>Combo Prime</span>
+              </div>
+              <button type="button" class="btn btn-small barber-select-btn" data-barber="Lucas Ferreira">
+                Agendar com Lucas
+              </button>
+            </article>
+
+            <article class="barber-card">
+              <div class="barber-header">
+                <div class="barber-avatar" aria-hidden="true">MR</div>
+                <div>
+                  <h3>Matheus Rocha</h3>
+                  <p class="barber-role">Especialista em Barba · 6 anos</p>
+                </div>
+              </div>
+              <p class="barber-bio">Focado em barboterapia com toalha quente, alinhamento geométrico na navalha e cortes clássicos executivos.</p>
+              <div class="barber-tags">
+                <span>Barboterapia</span>
+                <span>Corte social</span>
+                <span>Navalha</span>
+              </div>
+              <button type="button" class="btn btn-small barber-select-btn" data-barber="Matheus Rocha">
+                Agendar com Matheus
+              </button>
+            </article>
+
+            <article class="barber-card">
+              <div class="barber-header">
+                <div class="barber-avatar" aria-hidden="true">DS</div>
+                <div>
+                  <h3>Diego Santoro</h3>
+                  <p class="barber-role">Tesoura &amp; Tratamentos · 5 anos</p>
+                </div>
+              </div>
+              <p class="barber-bio">Especialista em cortes na tesoura, texturização para fios médios/longos, selagem e hidratação capilar.</p>
+              <div class="barber-tags">
+                <span>Tesoura</span>
+                <span>Texturização</span>
+                <span>Selagem</span>
+              </div>
+              <button type="button" class="btn btn-small barber-select-btn" data-barber="Diego Santoro">
+                Agendar com Diego
+              </button>
+            </article>
+          </div>
+
+          <div class="testimonials-grid testimonials-grid--compact" id="depoimentos">
+            <article class="testimonial-card">
+              <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
+              <p>"Chego no horário marcado, sento na cadeira sem espera e saio com o degradê sempre no mesmo padrão."</p>
+              <span class="testimonial-author">Rafael Mendonça · Clube Prime</span>
+            </article>
+            <article class="testimonial-card">
+              <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
+              <p>"A barboterapia com toalha quente do Matheus é absurda. Ambiente tranquilo, café bom e atenção no acabamento."</p>
+              <span class="testimonial-author">Lucas Andrade · Combo Prime</span>
+            </article>
+            <article class="testimonial-card">
+              <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
+              <p>"Finalmente achei quem acerta corte na tesoura sem deixar volume estranho quando cresce. Recomendo o Diego."</p>
+              <span class="testimonial-author">André Siqueira · Corte na Tesoura</span>
+            </article>
+          </div>
+        </div>
+
+        <div id="panelShowcaseGallery" role="tabpanel" aria-labelledby="tabShowcaseGallery" hidden>
+          <div class="filter-bar filter-bar--inline" id="galeria" role="group" aria-label="Filtrar galeria">
             <button type="button" class="filter-chip is-active" data-gallery-filter="todos">Todas <span>6</span></button>
             <button type="button" class="filter-chip" data-gallery-filter="cortes">Cortes <span>2</span></button>
             <button type="button" class="filter-chip" data-gallery-filter="barba">Barba <span>2</span></button>
             <button type="button" class="filter-chip" data-gallery-filter="ambiente">Ambiente <span>2</span></button>
           </div>
-        </div>
 
-        <div class="gallery-grid" id="galleryGrid">
-          <button type="button" class="gallery-item" data-gallery-category="cortes" data-caption="Degradê navalhado com acabamento geométrico">
-            <img src="assets/gallery-fade.webp" alt="Corte masculino degradê navalhado com acabamento geométrico" loading="lazy" decoding="async">
-            <span class="gallery-caption">Cortes · Degradê navalhado</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-category="cortes" data-caption="Alinhamento lateral de precisão na navalha">
-            <img src="assets/gallery-razor-fade.webp" alt="Acabamento lateral de corte masculino na navalha" loading="lazy" decoding="async">
-            <span class="gallery-caption">Cortes · Acabamento na navalha</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-category="barba" data-caption="Modelagem de barba na tesoura com iluminação quente">
-            <img src="assets/gallery-beard-sculpt.webp" alt="Barbeiro esculpindo barba masculina na tesoura" loading="lazy" decoding="async">
-            <span class="gallery-caption">Barba · Modelagem na tesoura</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-category="barba" data-caption="Barboterapia completa e definição de linhas">
-            <img src="assets/gallery-beard-bw.webp" alt="Alinhamento detalhado de barba completa" loading="lazy" decoding="async">
-            <span class="gallery-caption">Barba · Barboterapia</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-category="ambiente" data-caption="Ferramentas esterilizadas e linha de finalizadores selecionados">
-            <img src="assets/gallery-tools.webp" alt="Bancada profissional com máquinas, tesouras e pomadas" loading="lazy" decoding="async">
-            <span class="gallery-caption">Ambiente · Padrão técnico</span>
-          </button>
-          <button type="button" class="gallery-item" data-gallery-category="ambiente" data-caption="Atendimento individualizado com consultoria de visagismo">
-            <img src="assets/gallery-chair.webp" alt="Atendimento personalizado na cadeira da barbearia" loading="lazy" decoding="async">
-            <span class="gallery-caption">Ambiente · Atendimento dedicado</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section about" id="sobre">
-      <div class="container about-grid">
-        <div class="about-image">
-          <img src="assets/about-barbershop.webp" alt="Interior da Barber Prime com cadeiras profissionais e iluminação quente" loading="lazy" decoding="async">
-        </div>
-        <div class="about-content">
-          <p class="section-kicker">Sobre a casa</p>
-          <h2>Padrão de barbearia clássica com agenda organizada</h2>
-          <p>
-            A Barber Prime nasceu para eliminar dois incômodos comuns: perder uma hora esperando em fila e sair com um corte apressado. Aqui cada horário é reservado com folga, os instrumentos passam por esterilização rigorosa e o acabamento respeita o formato do seu rosto.
-          </p>
-          <ul class="about-pillars">
-            <li><strong>Pontualidade real:</strong> atendimento com hora marcada e intervalo planejado entre clientes.</li>
-            <li><strong>Higiene de padrão clínico:</strong> lâminas descartáveis lacradas e esterilização a cada atendimento.</li>
-            <li><strong>Experiência completa:</strong> ambiente climatizado, toalha quente aromática e café expresso cortesia.</li>
-          </ul>
-          <a class="btn btn-primary" href="#agendar">Reservar meu horário</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section testimonials" id="depoimentos">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-kicker">Avaliações de clientes</p>
-          <h2>Quem testa pela primeira vez costuma virar cliente fixo</h2>
-        </div>
-
-        <div class="testimonials-grid">
-          <article class="testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-avatar" aria-hidden="true">RM</div>
-              <div>
-                <h3>Rafael Mendonça</h3>
-                <span>Cliente Clube Prime · Vila Velha</span>
-              </div>
-            </div>
-            <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
-            <p>"Chego no horário marcado, sento na cadeira sem espera e saio com o degradê sempre no mesmo padrão. O Clube compensou já na segunda semana."</p>
-          </article>
-
-          <article class="testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-avatar" aria-hidden="true">LA</div>
-              <div>
-                <h3>Lucas Andrade</h3>
-                <span>Combo Corte + Barba</span>
-              </div>
-            </div>
-            <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
-            <p>"A barboterapia com toalha quente do Matheus é absurda. Ambiente tranquilo, café bom e atenção real no acabamento."</p>
-          </article>
-
-          <article class="testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-avatar" aria-hidden="true">AS</div>
-              <div>
-                <h3>André Siqueira</h3>
-                <span>Corte na Tesoura</span>
-              </div>
-            </div>
-            <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
-            <p>"Finalmente achei quem acerta corte na tesoura sem deixar volume estranho quando cresce. Recomendo demais o Diego."</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq-section" id="faq">
-      <div class="container faq-layout">
-        <div class="section-heading">
-          <p class="section-kicker">Dúvidas frequentes</p>
-          <h2>Tudo claro antes da sua visita</h2>
-          <p class="section-subtitle">As perguntas que mais recebemos antes do primeiro agendamento.</p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Qual a tolerância para atraso ou reagendamento?</summary>
-            <p>Mantemos tolerância de até 10 minutos para não atrasar os próximos clientes. Se precisar remarcar, basta avisar com pelo menos 2 horas de antecedência sem custo.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Quais formas de pagamento vocês aceitam?</summary>
-            <p>Aceitamos PIX, cartões de débito, crédito (aproximação) e recorrência mensal nos planos do Clube Barber Prime.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Como funciona o Clube Barber Prime?</summary>
-            <p>Você paga um valor mensal fixo e pode agendar quantas vezes quiser dentro dos dias do seu plano. Não há multa de cancelamento — basta solicitar antes da renovação seguinte.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Tem estacionamento próximo à barbearia?</summary>
-            <p>Sim. Contamos com vagas rotativas em frente à unidade e convênio com estacionamento a 50 metros na mesma quadra.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Posso levar criança ou agendar pai e filho juntos?</summary>
-            <p>Com certeza. Basta selecionar "Corte Infantil" junto com o seu serviço no pré-agendamento e avisar nas observações para reservarmos horários sequenciais.</p>
-          </details>
+          <div class="gallery-grid" id="galleryGrid">
+            <button type="button" class="gallery-item" data-gallery-category="cortes" data-caption="Degradê navalhado com acabamento geométrico">
+              <img src="assets/gallery-fade.webp" alt="Corte masculino degradê navalhado com acabamento geométrico" loading="lazy" decoding="async">
+              <span class="gallery-caption">Cortes · Degradê navalhado</span>
+            </button>
+            <button type="button" class="gallery-item" data-gallery-category="cortes" data-caption="Alinhamento lateral de precisão na navalha">
+              <img src="assets/gallery-razor-fade.webp" alt="Acabamento lateral de corte masculino na navalha" loading="lazy" decoding="async">
+              <span class="gallery-caption">Cortes · Acabamento na navalha</span>
+            </button>
+            <button type="button" class="gallery-item" data-gallery-category="barba" data-caption="Modelagem de barba na tesoura com iluminação quente">
+              <img src="assets/gallery-beard-sculpt.webp" alt="Barbeiro esculpindo barba masculina na tesoura" loading="lazy" decoding="async">
+              <span class="gallery-caption">Barba · Modelagem na tesoura</span>
+            </button>
+            <button type="button" class="gallery-item" data-gallery-category="barba" data-caption="Barboterapia completa e definição de linhas">
+              <img src="assets/gallery-beard-bw.webp" alt="Alinhamento detalhado de barba completa" loading="lazy" decoding="async">
+              <span class="gallery-caption">Barba · Barboterapia</span>
+            </button>
+            <button type="button" class="gallery-item" data-gallery-category="ambiente" data-caption="Ferramentas esterilizadas e linha de finalizadores selecionados">
+              <img src="assets/gallery-tools.webp" alt="Bancada profissional com máquinas, tesouras e pomadas" loading="lazy" decoding="async">
+              <span class="gallery-caption">Ambiente · Padrão técnico</span>
+            </button>
+            <button type="button" class="gallery-item" data-gallery-category="ambiente" data-caption="Atendimento individualizado com consultoria de visagismo">
+              <img src="assets/gallery-chair.webp" alt="Atendimento personalizado na cadeira da barbearia" loading="lazy" decoding="async">
+              <span class="gallery-caption">Ambiente · Atendimento dedicado</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section contact" id="contato">
       <div class="container contact-grid">
-        <div class="contact-content">
-          <p class="section-kicker">Localização &amp; Horários</p>
-          <h2>Venha tomar um café e renovar o visual</h2>
-          <p class="contact-intro">
-            Fácil acesso em Vila Velha, ambiente climatizado e atendimento organizado com hora marcada de segunda a sábado.
-          </p>
+        <div class="contact-content" id="faq">
+          <p class="section-kicker">Dúvidas &amp; Localização</p>
+          <h2>Tudo claro antes da sua visita</h2>
+
+          <div class="faq-list faq-list--compact">
+            <details class="faq-item">
+              <summary>Qual a tolerância para atraso ou reagendamento?</summary>
+              <p>Tolerância de até 10 minutos para manter a pontualidade. Remarcações gratuitas com 2 horas de antecedência.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Quais formas de pagamento vocês aceitam?</summary>
+              <p>PIX, cartões de débito, crédito (aproximação) e recorrência mensal nos planos do Clube Barber Prime.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Como funciona o Clube Barber Prime?</summary>
+              <p>Valor mensal fixo para cortar ou alinhar a barba quantas vezes quiser nos dias do plano, sem multa de cancelamento.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Tem estacionamento próximo à barbearia?</summary>
+              <p>Vagas rotativas em frente à unidade e convênio com estacionamento a 50 metros na mesma quadra.</p>
+            </details>
+          </div>
+
           <dl class="contact-list">
             <div>
               <dt>Endereço</dt>
               <dd>Av. Hugo Musso, 480 — Praia da Costa, Vila Velha - ES (endereço ilustrativo)</dd>
             </div>
             <div>
-              <dt>Horário de funcionamento</dt>
-              <dd>Segunda a sexta: 09h às 20h · Sábado: 09h às 18h · Domingo: fechado</dd>
-            </div>
-            <div>
-              <dt>Atendimento</dt>
-              <dd>Pré-agendamento online em modo demonstração (sem número comercial ativo)</dd>
+              <dt>Horários</dt>
+              <dd>Seg a sex: 09h às 20h · Sáb: 09h às 18h · Dom: fechado</dd>
             </div>
           </dl>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="#agendar">Montar meu agendamento</a>
-            <a class="btn btn-outline" href="#clube">Ver planos do Clube</a>
-          </div>
         </div>
 
         <div class="map-wrapper">
@@ -615,16 +534,16 @@
         <div class="footer-links-col">
           <h3>Navegação</h3>
           <a href="#servicos">Serviços e preços</a>
-          <a href="#clube">Clube mensal</a>
+          <a href="#clube" data-open-tab="panelMenuClub">Clube mensal</a>
           <a href="#equipe">Equipe de barbeiros</a>
-          <a href="#galeria">Galeria</a>
-          <a href="#faq">Dúvidas frequentes</a>
+          <a href="#galeria" data-open-tab="panelShowcaseGallery">Galeria</a>
+          <a href="#contato">Dúvidas e local</a>
         </div>
 
         <div class="footer-demo-col">
           <h3>Ambiente demonstrativo</h3>
           <p>
-            Site de demonstração interativo com cardápio filtrável, planos, galeria lightbox e pré-agendamento com cálculo automático.
+            Site interativo com cardápio filtrável, planos, galeria lightbox e pré-agendamento com cálculo automático.
           </p>
           <a class="footer-cta-link" href="#agendar">Testar pré-agendamento →</a>
         </div>

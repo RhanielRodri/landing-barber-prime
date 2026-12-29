@@ -1790,3 +1790,87 @@ summary:focus-visible {
     right: 10px;
   }
 }
+
+.section-tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.section-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted-light);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.section-tab span {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+}
+
+.section-tab.is-active {
+  background: var(--gold);
+  color: #140f06;
+}
+
+.section-tab.is-active span {
+  background: rgba(20, 15, 6, 0.16);
+  color: #140f06;
+}
+
+.filter-bar--inline {
+  margin-bottom: 22px;
+}
+
+.testimonials-grid--compact {
+  margin-top: 28px;
+}
+
+.testimonials-grid--compact .testimonial-card {
+  padding: 20px;
+  gap: 10px;
+}
+
+.testimonial-author {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.faq-list--compact {
+  margin: 18px 0 24px;
+  gap: 8px;
+}
+
+.faq-list--compact .faq-item summary {
+  padding: 14px 16px;
+  font-size: 0.9rem;
+}
+
+.booking-step {
+  padding: 20px;
+}
+
+.booking-form {
+  gap: 16px;
+}
+
+.section {
+  padding: 72px 0;
+}

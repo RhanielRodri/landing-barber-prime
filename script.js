@@ -750,9 +750,42 @@ function setupGalleryAndLightbox() {
   });
 }
 
+function setupSectionTabs() {
+  function activateTab(tabBtn) {
+    const group = tabBtn.dataset.tabGroup;
+    const targetId = tabBtn.dataset.tabTarget;
+    document.querySelectorAll(`[data-tab-group="${group}"]`).forEach((btn) => {
+      const selected = btn === tabBtn;
+      btn.classList.toggle("is-active", selected);
+      btn.setAttribute("aria-selected", String(selected));
+      const panel = document.getElementById(btn.dataset.tabTarget);
+      if (panel) panel.hidden = !selected;
+    });
+    const targetPanel = document.getElementById(targetId);
+    if (targetPanel) targetPanel.hidden = false;
+  }
+
+  document.querySelectorAll("[data-tab-group]").forEach((btn) => {
+    btn.addEventListener("click", () => activateTab(btn));
+  });
+
+  document.querySelectorAll("[data-open-tab]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetId = link.dataset.openTab;
+      const tabBtn = document.querySelector(`[data-tab-target="${targetId}"]`);
+      if (tabBtn) {
+        event.preventDefault();
+        activateTab(tabBtn);
+        tabBtn.closest("section")?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   loadStoredState();
   setupNavigation();
+  setupSectionTabs();
   renderDateAndTimeChips();
   renderAllBookingViews();
   setupFiltersAndShortcuts();
